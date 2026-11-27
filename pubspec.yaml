@@ -3,15 +3,15 @@ description: >-
   Annotation shapes for intersyntactic: a comment, a correction to a node's
   value, an approval and a mark that a node was seen, each written beside a
   node and never changing it.
-version: 0.3.2
+version: 0.4.0
 repository: https://github.com/intersyntactic/annotation_shapes
 
 environment:
   sdk: ^3.13.0
 
 dependencies:
-  checked_json: ^0.2.1
-  is_shapes: '>=0.4.0 <0.7.0'
+  checked_json: ^0.3.0
+  is_shapes: ^0.6.0
 
 dev_dependencies:
   analyzer: ^14.7.0

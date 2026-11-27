@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- **Breaking:** depends on `checked_json` `^0.3.0`, whose `JsonObject.decode`
+  refuses a key named twice in one object and an integer past 2^53 - 1
+  written without a fraction or exponent. Decoding an annotation refuses
+  the same inputs.
+- Depends on `is_shapes` `^0.6.0`. No code change.
+
 ## 0.3.2
 
 - Depends on `is_shapes` `>=0.4.0 <0.7.0`, so it resolves beside 0.6.0,
