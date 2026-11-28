@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- **Breaking:** depends on `checked_json` `^0.4.0`. `toJson` and `fromJson`
+  use its `JsonObject`, which is now a class that can't be changed at any
+  depth, and two of them are equal when their fields are equal. A plain
+  `Map` is no longer a `JsonObject`; read one with `JsonObject.parse`.
+
 ## 0.4.0
 
 - **Breaking:** depends on `checked_json` `^0.3.0`, whose `JsonObject.decode`

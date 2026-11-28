@@ -212,7 +212,7 @@ final class ApprovedVerdict extends VerdictOnShownMessage {
   static const String shapeName = 'ApprovedVerdict';
 
   @override
-  JsonObject toJson() => const JsonObject.of({'shape': shapeName});
+  JsonObject toJson() => JsonObject.of({'shape': shapeName});
 }
 
 /// They looked at what they were shown and held off on it.
@@ -223,7 +223,7 @@ final class HeldOffVerdict extends VerdictOnShownMessage {
   static const String shapeName = 'HeldOffVerdict';
 
   @override
-  JsonObject toJson() => const JsonObject.of({'shape': shapeName});
+  JsonObject toJson() => JsonObject.of({'shape': shapeName});
 }
 
 /// They proposed a new value for what they were shown, in the [inputs] their
