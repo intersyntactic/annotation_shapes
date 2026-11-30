@@ -98,10 +98,12 @@ import and export from the parse tree.
 ## Depending on it
 
 A module that annotates also names `Target` and `ActorId`, so it depends on
-`is_shapes` too:
+`is_shapes` too. `toJson` returns and `fromJson` takes a `JsonObject`, so a
+module that reads or writes annotations depends on `checked_json` as well:
 
 ```yaml
 dependencies:
+  checked_json: ^0.5.0
   is_annotation_shapes: ^0.6.0
   is_shapes: ^0.6.2
 ```

@@ -3,10 +3,11 @@
 ## 0.6.0
 
 - **Breaking:** depends on `checked_json` `^0.5.0`, so it resolves beside
-  packages that have moved to it. No code change. The lowest `checked_json`
-  it accepts now refuses JSON nested more than 512 levels deep with a
-  `FormatException`, where 0.4.0 could run out of stack, so decoding an
-  annotation refuses such input on every resolve.
+  packages that have moved to it. No code change. Every `checked_json` it
+  accepts refuses to build a `JsonObject` nested more than 512 levels deep,
+  throwing a `FormatException` (a `JsonFieldException` from `of` and
+  `parse`), where 0.4.0 could run out of stack. So no `fromJson` here is
+  handed one.
 - Depends on `is_shapes` `^0.6.2`. No code change.
 
 ## 0.5.0
