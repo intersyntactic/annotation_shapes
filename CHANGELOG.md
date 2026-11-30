@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0
+
+- **Breaking:** depends on `checked_json` `^0.5.0`, so it resolves beside
+  packages that have moved to it. No code change. The lowest `checked_json`
+  it accepts now refuses JSON nested more than 512 levels deep with a
+  `FormatException`, where 0.4.0 could run out of stack, so decoding an
+  annotation refuses such input on every resolve.
+- Depends on `is_shapes` `^0.6.2`. No code change.
+
 ## 0.5.0
 
 - **Breaking:** depends on `checked_json` `^0.4.0`. `toJson` and `fromJson`
