@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0
+
+- **Breaking:** depends on `is_shapes` `^0.7.0`, so it resolves beside
+  packages that have moved to it. No code change here. The `is_shapes`
+  types in this package's API come from 0.7.0, where `EntryId.of` and
+  `TurnId.of` are gone and `MissionId` and `TrajectoryId` are made with
+  `startedBy(EntryId)`.
+
 ## 0.6.0
 
 - **Breaking:** depends on `checked_json` `^0.5.0`, so it resolves beside
