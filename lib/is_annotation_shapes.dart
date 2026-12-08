@@ -180,11 +180,9 @@ sealed class VerdictOnShownMessage {
       HeldOffVerdict.shapeName => (const HeldOffVerdict(), const {'shape'}),
       ProposedCorrectionVerdict.shapeName => (
         ProposedCorrectionVerdict({
-          for (final MapEntry(:key, :value)
-              in json.object('inputs').asUncheckedMap().entries)
-            key: value is String
-                ? value
-                : throw JsonFieldException('inputs.$key', 'a string'),
+          for (final (:key, :value, where: _)
+              in json.object('inputs').decodedFields((v) => v.asString()))
+            key: value,
         }),
         const {'shape', 'inputs'},
       ),

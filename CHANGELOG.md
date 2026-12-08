@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0
+
+- **Breaking:** depends on `checked_json` `^0.6.0` and `is_shapes` `^0.8.0`,
+  so it resolves beside packages that have moved to them. A refusal from
+  `VerdictOnShownMessage.fromJson` names the whole path, and an input of a
+  `ProposedCorrectionVerdict` that is not text is refused by its position,
+  `inputs{1}`, never by the sender's key. A `JsonFieldException` has a
+  `path` (a `FieldPath`) where it had `field`.
+
 ## 0.7.0
 
 - **Breaking:** depends on `is_shapes` `^0.7.0`, so it resolves beside

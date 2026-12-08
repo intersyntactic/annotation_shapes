@@ -187,6 +187,20 @@ void main() {
       'a null input':
           '{"shape":"ProposedCorrectionVerdict","inputs":{"level":null}}',
     };
+    test('names a refused input by its position, not its key', () {
+      expect(
+        () => read(
+          '{"shape":"ProposedCorrectionVerdict",'
+          '"inputs":{"a":"1","secret-key":2}}',
+        ),
+        throwsA(
+          isA<JsonFieldException>()
+              .having((e) => '${e.path}', 'path', 'inputs{1}')
+              .having((e) => e.message, 'message', isNot(contains('secret'))),
+        ),
+      );
+    });
+
     for (final MapEntry(key: what, value: text) in refused.entries) {
       test('refuses $what', () {
         expect(() => read(text), throwsFormatException);
