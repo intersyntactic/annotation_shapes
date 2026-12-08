@@ -163,9 +163,9 @@ sealed class VerdictOnShownMessage {
   const VerdictOnShownMessage();
 
   /// Every `shape` a [VerdictOnShownMessage] may decode from, for whoever
-  /// checks that no two packages' top-level node shapes collide
-  /// (docking_station, 2026-11-16). [VerdictOnShownMessage.fromJson] matches
-  /// on these same constants, so the set and the decoder can't drift apart.
+  /// checks that no two packages' top-level node shapes collide.
+  /// [VerdictOnShownMessage.fromJson] accepts exactly the shapes in this set;
+  /// a name added here without a decoder is a [StateError] when read.
   static const Set<String> shapeNames = {
     ApprovedVerdict.shapeName,
     HeldOffVerdict.shapeName,

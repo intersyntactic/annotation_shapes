@@ -209,7 +209,6 @@ void main() {
           throwsA(
             isA<JsonFieldException>()
                 .having((e) => '${e.path}', 'path', 'shape')
-                .having((e) => e.message, 'message', isNot(contains('secret')))
                 .having(
                   (e) => e.message,
                   'message',
@@ -221,16 +220,22 @@ void main() {
     );
 
     for (final text in [
-      '{"shape":"HeldOffVerdict","secret-key":"x"}',
-      '{"shape":"ProposedCorrectionVerdict","inputs":{},"secret-key":"x"}',
+      '{"shape":"secret-shape"}',
+      '{"shape":{"secret-key":"secret-value"}}',
+      '{"shape":["secret-value"]}',
+      '{"shape":"HeldOffVerdict","secret-key":"secret-value"}',
+      '{"shape":"ProposedCorrectionVerdict","inputs":{},'
+          '"secret-key":"secret-value"}',
+      '{"shape":"ProposedCorrectionVerdict",'
+          '"inputs":{"secret-key":{"secret-key":"secret-value"}}}',
     ]) {
-      test('refuses an extra field without naming it: $text', () {
+      test('a refusal repeats none of the sender\'s text: $text', () {
         expect(
           () => read(text),
           throwsA(
             isA<JsonFieldException>().having(
-              (e) => e.message,
-              'message',
+              (e) => '$e',
+              'the refusal as printed',
               isNot(contains('secret')),
             ),
           ),
