@@ -163,9 +163,9 @@ sealed class VerdictOnShownMessage {
   const VerdictOnShownMessage();
 
   /// Every `shape` a [VerdictOnShownMessage] may decode from, for whoever
-  /// checks that no two packages' top-level node shapes collide
-  /// (docking_station, 2026-11-16). [VerdictOnShownMessage.fromJson] matches
-  /// on these same constants, so the set and the decoder can't drift apart.
+  /// checks that no two packages' top-level node shapes collide.
+  /// [VerdictOnShownMessage.fromJson] accepts exactly the shapes in this set;
+  /// a name added here without a decoder is a [StateError] when read.
   static const Set<String> shapeNames = {
     ApprovedVerdict.shapeName,
     HeldOffVerdict.shapeName,
@@ -173,30 +173,22 @@ sealed class VerdictOnShownMessage {
   };
 
   /// The verdict [json] holds, read strictly: an unknown shape, or a field
-  /// missing, extra or of the wrong type, is a [FormatException].
-  factory VerdictOnShownMessage.fromJson(JsonObject json) {
-    final (verdict, fields) = switch (json.string('shape')) {
-      ApprovedVerdict.shapeName => (const ApprovedVerdict(), const {'shape'}),
-      HeldOffVerdict.shapeName => (const HeldOffVerdict(), const {'shape'}),
-      ProposedCorrectionVerdict.shapeName => (
-        ProposedCorrectionVerdict({
-          for (final (:key, :value, where: _)
-              in json.object('inputs').decodedFields((v) => v.asString()))
-            key: value,
-        }),
-        const {'shape', 'inputs'},
-      ),
-      final shape => throw FormatException('`shape` is not a verdict: $shape'),
-    };
-    for (final key in json.keys) {
-      if (!fields.contains(key)) {
-        throw FormatException(
-          '`$key` is not a field of ${json.string('shape')}',
-        );
-      }
-    }
-    return verdict;
-  }
+  /// missing, extra or of the wrong type, is a [JsonFieldException]. A
+  /// refusal names a field by its path or position and never repeats a key
+  /// or value the sender wrote.
+  factory VerdictOnShownMessage.fromJson(JsonObject json) => json.strictly(
+    (r) => switch (r.oneOf('shape', shapeNames, (name) => name)) {
+      ApprovedVerdict.shapeName => const ApprovedVerdict(),
+      HeldOffVerdict.shapeName => const HeldOffVerdict(),
+      ProposedCorrectionVerdict.shapeName => ProposedCorrectionVerdict({
+        for (final (:key, :value, where: _)
+            in r.object('inputs').decodedFields((v) => v.asString()))
+          key: value,
+      }),
+      // oneOf returns a member of shapeNames, so this is a name of ours.
+      final name => throw StateError('$name is in shapeNames with no decoder'),
+    },
+  );
 
   /// This verdict in a node's map form, for `jsonEncode`.
   JsonObject toJson();

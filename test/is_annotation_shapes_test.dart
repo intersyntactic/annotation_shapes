@@ -201,6 +201,48 @@ void main() {
       );
     });
 
+    test(
+      'refuses an unknown shape by the names it knows, not the sender\'s',
+      () {
+        expect(
+          () => read('{"shape":"secret-shape"}'),
+          throwsA(
+            isA<JsonFieldException>()
+                .having((e) => '${e.path}', 'path', 'shape')
+                .having(
+                  (e) => e.message,
+                  'message',
+                  contains('`${ApprovedVerdict.shapeName}`'),
+                ),
+          ),
+        );
+      },
+    );
+
+    for (final text in [
+      '{"shape":"secret-shape"}',
+      '{"shape":{"secret-key":"secret-value"}}',
+      '{"shape":["secret-value"]}',
+      '{"shape":"HeldOffVerdict","secret-key":"secret-value"}',
+      '{"shape":"ProposedCorrectionVerdict","inputs":{},'
+          '"secret-key":"secret-value"}',
+      '{"shape":"ProposedCorrectionVerdict",'
+          '"inputs":{"secret-key":{"secret-key":"secret-value"}}}',
+    ]) {
+      test('a refusal repeats none of the sender\'s text: $text', () {
+        expect(
+          () => read(text),
+          throwsA(
+            isA<JsonFieldException>().having(
+              (e) => '$e',
+              'the refusal as printed',
+              isNot(contains('secret')),
+            ),
+          ),
+        );
+      });
+    }
+
     for (final MapEntry(key: what, value: text) in refused.entries) {
       test('refuses $what', () {
         expect(() => read(text), throwsFormatException);
