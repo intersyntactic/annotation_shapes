@@ -103,7 +103,7 @@ module that reads or writes annotations depends on `checked_json` as well:
 
 ```yaml
 dependencies:
-  checked_json: ^0.5.0
-  is_annotation_shapes: ^0.6.0
-  is_shapes: ^0.6.2
+  checked_json: ^0.6.0
+  is_annotation_shapes: ^0.8.0
+  is_shapes: ^0.8.0
 ```
