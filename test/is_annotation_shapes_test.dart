@@ -201,6 +201,43 @@ void main() {
       );
     });
 
+    test(
+      'refuses an unknown shape by the names it knows, not the sender\'s',
+      () {
+        expect(
+          () => read('{"shape":"secret-shape"}'),
+          throwsA(
+            isA<JsonFieldException>()
+                .having((e) => '${e.path}', 'path', 'shape')
+                .having((e) => e.message, 'message', isNot(contains('secret')))
+                .having(
+                  (e) => e.message,
+                  'message',
+                  contains('`${ApprovedVerdict.shapeName}`'),
+                ),
+          ),
+        );
+      },
+    );
+
+    for (final text in [
+      '{"shape":"HeldOffVerdict","secret-key":"x"}',
+      '{"shape":"ProposedCorrectionVerdict","inputs":{},"secret-key":"x"}',
+    ]) {
+      test('refuses an extra field without naming it: $text', () {
+        expect(
+          () => read(text),
+          throwsA(
+            isA<JsonFieldException>().having(
+              (e) => e.message,
+              'message',
+              isNot(contains('secret')),
+            ),
+          ),
+        );
+      });
+    }
+
     for (final MapEntry(key: what, value: text) in refused.entries) {
       test('refuses $what', () {
         expect(() => read(text), throwsFormatException);
