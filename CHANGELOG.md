@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.1
+
+- A refusal from `VerdictOnShownMessage.fromJson` no longer repeats the
+  sender's shape value or an extra field's key. An unknown shape is refused
+  by listing the verdict shapes, and extra fields are counted rather than
+  named. It is still a `FormatException`.
+
 ## 0.8.0
 
 - **Breaking:** depends on `checked_json` `^0.6.0` and `is_shapes` `^0.8.0`,

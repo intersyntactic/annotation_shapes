@@ -212,7 +212,10 @@ void main() {
                 .having(
                   (e) => e.message,
                   'message',
-                  contains('`${ApprovedVerdict.shapeName}`'),
+                  allOf([
+                    for (final name in VerdictOnShownMessage.shapeNames)
+                      contains('`$name`'),
+                  ]),
                 ),
           ),
         );
